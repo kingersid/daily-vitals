@@ -1,0 +1,22 @@
+{
+  "name": "daily-vitals",
+  "version": "1.0.0",
+  "description": "Daily vitals logging API with dashboard and health agent",
+  "main": "dashboard-server.js",
+  "scripts": {
+    "start": "node dashboard-server.js",
+    "dev": "nodemon dashboard-server.js",
+    "health-agent": "node health-agent-server.js",
+    "health-agent-dev": "nodemon health-agent-server.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "chart.js": "^4.5.1",
+    "express": "^4.18.2",
+    "speech-synthesis": "^0.3.2",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

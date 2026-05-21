@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Vitals Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <div class="logo">🌅 Vitals</div>
+            
+            <nav>
+                <div class="nav-item active" onclick="showSection('overview')">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard Overview</span>
+                </div>
+                
+                <div class="nav-item" onclick="showSection('sleep')">
+                    <span class="nav-icon">😴</span>
+                    <span>Sleep Analysis</span>
+                </div>
+                
+                <div class="nav-item" onclick="showSection('gym')">
+                    <span class="nav-icon">💪</span>
+                    <span>Gym Activity</span>
+                </div>
+                
+                <div class="nav-item" onclick="showSection('yoga')">
+                    <span class="nav-icon">🧘</span>
+                    <span>Yoga Practice</span>
+                </div>
+                
+                <div class="nav-item" onclick="showSection('habits')">
+                    <span class="nav-icon">📝</span>
+                    <span>Daily Habits</span>
+                </div>
+                
+                <div class="nav-item" onclick="showSection('trends')">
+                    <span class="nav-icon">📈</span>
+                    <span>Health Trends</span>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Overview -->
+            <div id="overview-section" class="content-section active">
+                <div class="content-header">
+                    <h1>Dashboard Overview</h1>
+                    <p>Your wellness snapshot for the past week</p>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <canvas id="sleepTrendChart"></canvas>
+                    </div>
+                    <div class="chart-summary">
+                        <h3>📊 Sleep Trend Analysis</h3>
+                        <div class="insight-card">
+                            <strong>Current 3-Day Average:</strong> <span id="current3DayAvg">--</span> hours
+                        </div>
+                        <div class="insight-card">
+                            <strong>Previous 3-Day Average:</strong> <span id="previous3DayAvg">--</span> hours
+                        </div>
+                        <div class="insight-card">
+                            <strong>Trend:</strong> <span id="sleepTrend">--</span>
+                        </div>
+                        <div class="insight-card">
+                            <strong>Analysis:</strong> <span id="sleepAnalysis">Loading...</span>
+                        </div>
+                        <button class="audio-btn" onclick="playAudioSummary()" id="audioBtn">
+                            🔊 Play Audio Summary
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="summary-grid">
+                    <!-- Overall Wellness Score -->
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <div class="card-icon overview">🎯</div>
+                            <div class="card-title">Overall Wellness Score</div>
+                        </div>
+                        <div class="card-value">85.7%</div>
+                        <div class="card-subtitle">Active days rate</div>
+                        <div class="card-details">
+                            Great consistency! You're tracking 6 out of 7 days with at least one wellness activity.
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill overview" style="width: 85.7%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Sleep Quality -->
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <div class="card-icon sleep">😴</div>
+                            <div class="card-title">Sleep Quality</div>
+                        </div>
+                        <div class="card-value">6.6h</div>
+                        <div class="card-subtitle">Average duration (last 3 days)</div>
+                        <div class="card-details">
+                            Trending downward: 7.0h → 7.0h → 5.9h. Consider adjusting bedtime routine.
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill sleep" style="width: 66%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Gym Activity -->
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <div class="card-icon gym">💪</div>
+                            <div class="card-title">Gym Activity</div>
+                        </div>
+                        <div class="card-value">2/7</div>
+                        <div class="card-subtitle">Weekly consistency</div>
+                        <div class="card-details">
+                            Room for improvement. Target: 3-4 sessions per week for better results.
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill gym" style="width: 28.6%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Yoga Practice -->
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <div class="card-icon yoga">🧘</div>
+                            <div class="card-title">Yoga Practice</div>
+                        </div>
+                        <div class="card-value">5/7</div>
+                        <div class="card-subtitle">Weekly consistency</div>
+                        <div class="card-details">
+                            Excellent discipline! Consistent practice 5 days this week.
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill yoga" style="width: 71.4%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sleep Analysis Section -->
+            <div id="sleep-section" class="detail-section">
+                <div class="detail-header">
+                    <div class="detail-title">😴 Sleep Analysis</div>
+                    <button class="close-btn" onclick="showSection('overview')">×</button>
+                </div>
+                <div class="detail-content">
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <div class="card-header">
+                                <div class="card-icon sleep">📊</div>
+                                <div class="card-title">Last 3 Days Sleep</div>
+                            </div>
+                            <div class="card-value">6.6h avg</div>
+                            <div class="card-subtitle">Duration breakdown</div>
+                            <div class="card-details">
+                                <strong>Wed, May 20:</strong> 5.9h (03:05-09:00)<br>
+                                <strong>Tue, May 19:</strong> 7.0h (02:00-09:00)<br>
+                                <strong>Mon, May 18:</strong> 7.0h (02:05-09:05)
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill sleep" style="width: 66%"></div>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="card-header">
+                                <div class="card-icon sleep">🎯</div>
+                                <div class="card-title">Sleep Quality Tips</div>
+                            </div>
+                            <div class="card-details">
+                                • Try to maintain consistent sleep schedule<br>
+                                • Aim for 7-9 hours of sleep<br>
+                                • Consider reducing screen time before bed<br>
+                                • Keep bedroom environment cool and dark
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gym Activity Section -->
+            <div id="gym-section" class="detail-section">
+                <div class="detail-header">
+                    <div class="detail-title">💪 Gym Activity</div>
+                    <button class="close-btn" onclick="showSection('overview')">×</button>
+                </div>
+                <div class="detail-content">
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <div class="card-header">
+                                <div class="card-icon gym">📊</div>
+                                <div class="card-title">Weekly Performance</div>
+                            </div>
+                            <div class="card-value">2/7 days</div>
+                            <div class="card-subtitle">28.6% consistency</div>
+                            <div class="card-details">
+                                <strong>Recent gym days:</strong><br>
+                                • Mon, May 18<br>
+                                • Thu, May 14
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill gym" style="width: 28.6%"></div>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="card-header">
+                                <div class="card-icon gym">🎯</div>
+                                <div class="card-title">Gym Goals</div>
+                            </div>
+                            <div class="card-details">
+                                • Target: 3-4 sessions per week<br>
+                                • Consistency over intensity<br>
+                                • Consider mixing strength & cardio<br>
+                                • Allow rest days for recovery
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yoga Practice Section -->
+            <div id="yoga-section" class="detail-section">
+                <div class="detail-header">
+                    <div class="detail-title">🧘 Yoga Practice</div>
+                    <button class="close-btn" onclick="showSection('overview')">×</button>
+                </div>
+                <div class="detail-content">
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <div class="card-header">
+                                <div class="card-icon yoga">📊</div>
+                                <div class="card-title">Weekly Consistency</div>
+                            </div>
+                            <div class="card-value">5/7 days</div>
+                            <div class="card-subtitle">71.4% consistency</div>
+                            <div class="card-details">
+                                <strong>Recent yoga days:</strong><br>
+                                • Wed, May 20<br>
+                                • Tue, May 19<br>
+                                • Mon, May 18<br>
+                                • Fri, May 15<br>
+                                • Thu, May 14
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill yoga" style="width: 71.4%"></div>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="card-header">
+                                <div class="card-icon yoga">🎯</div>
+                                <div class="card-title">Yoga Benefits</div>
+                            </div>
+                            <div class="card-details">
+                                • Excellent discipline maintained<br>
+                                • Consistent practice builds routine<br>
+                                • Consider adding meditation sessions<br>
+                                • Great stress management activity
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Habits Section -->
+            <div id="habits-section" class="detail-section">
+                <div class="detail-header">
+                    <div class="detail-title">📝 Daily Habits Overview</div>
+                    <button class="close-btn" onclick="showSection('overview')">×</button>
+                </div>
+                <div class="detail-content">
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <div class="card-header">
+                                <div class="card-icon overview">📊</div>
+                                <div class="card-title">Weekly Habit Summary</div>
+                            </div>
+                            <div class="card-details">
+                                <strong>🚿 Bath:</strong> 6/7 days (85.7%)<br>
+                                <strong>🍽️ Morning Fast:</strong> 4/7 days (57.1%)<br>
+                                <strong>💪 Gym:</strong> 2/7 days (28.6%)<br>
+                                <strong>🧘 Yoga:</strong> 5/7 days (71.4%)<br>
+                                <br>
+                                <strong>Combined Activity Rate:</strong> 85.7%
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="card-header">
+                                <div class="card-icon overview">🎯</div>
+                                <div class="card-title">Habit Improvement Ideas</div>
+                            </div>
+                            <div class="card-details">
+                                • Focus on gym consistency this week<br>
+                                • Morning fast could increase to 5-6 days<br>
+                                • Yoga streak is excellent - maintain it!<br>
+                                • Bath consistency is already great
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Trends Section -->
+            <div id="trends-section" class="detail-section">
+                <div class="detail-header">
+                    <div class="detail-title">📈 Health Trends</div>
+                    <button class="close-btn" onclick="showSection('overview')">×</button>
+                </div>
+                <div class="detail-content">
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <div class="card-header">
+                                <div class="card-icon overview">📊</div>
+                                <div class="card-title">Weekly Performance Trends</div>
+                            </div>
+                            <div class="card-details">
+                                <strong>✅ Strengths:</strong><br>
+                                • Yoga consistency (71.4%)<br>
+                                • Bath routine (85.7%)<br>
+                                • Overall activity rate (85.7%)<br>
+                                <br>
+                                <strong>⚠️ Areas for Improvement:</strong><br>
+                                • Gym consistency (28.6%)<br>
+                                • Sleep quality trending down<br>
+                                • Morning fast frequency (57.1%)
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="card-header">
+                                <div class="card-icon overview">🎯</div>
+                                <div class="card-title">Next Week Focus</div>
+                            </div>
+                            <div class="card-details">
+                                • Maintain yoga discipline<br>
+                                • Increase gym to 3 sessions<br>
+                                • Improve sleep quality<br>
+                                • Track mental energy levels<br>
+                                • Experiment with morning routine
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
